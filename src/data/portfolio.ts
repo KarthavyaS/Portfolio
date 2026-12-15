@@ -104,7 +104,7 @@ export const portfolioData = {
       result: 'Engineered accessible interfaces adhering strictly to WCAG guidelines; submitted research work to IEEE on AI-driven educational accessibility.',
       techStack: ['Python', 'Machine Learning', 'NLP', 'AI APIs', 'Full-Stack Web', 'WCAG Standards'],
       role: 'AI & Accessibility Researcher & Developer',
-      githubUrl: 'https://github.com/KarthavyaS/unscramble',
+      githubUrl: 'https://github.com/KarthavyaS/Unscramble',
       liveUrl: 'https://unscramble-demo.vercel.app',
       hasPlaceholder: true,
     },
