@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { portfolioData } from "@/data/portfolio";
+import { validatePhoneNumber } from "@/lib/validation";
 
 export async function POST(request: Request) {
   try {
@@ -21,9 +22,10 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!phone || typeof phone !== "string" || phone.trim().length < 6) {
+    const phoneCheck = validatePhoneNumber(typeof phone === "string" ? phone : "");
+    if (!phoneCheck.valid) {
       return NextResponse.json(
-        { success: false, error: "Please provide your contact number / phone." },
+        { success: false, error: phoneCheck.error },
         { status: 400 }
       );
     }

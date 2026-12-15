@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Mail, MessageSquare, Send, CheckCircle2, Copy, Check, Terminal } from "lucide-react";
 import { GithubIcon, LinkedinIcon, LeetcodeIcon } from "./SocialIcons";
 import { portfolioData } from "@/data/portfolio";
+import { validatePhoneNumber } from "@/lib/validation";
 
 interface ContactSectionProps {
   onOpenTerminal?: () => void;
@@ -41,8 +42,9 @@ export default function ContactSection({ onOpenTerminal }: ContactSectionProps) 
       setErrorMsg("Please enter a valid email address.");
       return;
     }
-    if (!formData.phone.trim()) {
-      setErrorMsg("Please enter your contact number / phone.");
+    const phoneCheck = validatePhoneNumber(formData.phone);
+    if (!phoneCheck.valid) {
+      setErrorMsg(phoneCheck.error);
       return;
     }
     if (formData.message.trim().length < 5) {
@@ -237,9 +239,11 @@ export default function ContactSection({ onOpenTerminal }: ContactSectionProps) 
                     </label>
                     <input
                       type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="e.g. +91 98765 43210"
+                      placeholder="e.g. +91 98401 56290"
                       required
                       className="w-full px-4 py-3 rounded-xl bg-indigo-400/[0.06] border border-indigo-300/20 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-colors"
                     />
